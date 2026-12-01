@@ -13,6 +13,19 @@ User = get_user_model()
 
 
 class AuthenticationApiTests(APITestCase):
+    def test_render_frontend_origin_is_allowed_for_credentials(self):
+        response = self.client.get(
+            reverse('csrf-token'),
+            HTTP_ORIGIN='https://expensespre-1.onrender.com',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response['Access-Control-Allow-Origin'],
+            'https://expensespre-1.onrender.com',
+        )
+        self.assertEqual(response['Access-Control-Allow-Credentials'], 'true')
+
     def test_signup_creates_user_and_session_without_returning_password(self):
         response = self.client.post(reverse('signup'), {
             'name': 'Aarav Sharma',

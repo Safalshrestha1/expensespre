@@ -92,12 +92,12 @@ REST_FRAMEWORK = {
     ],
 }
 
-default_origins = 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5180,http://127.0.0.1:5180'
-CORS_ALLOWED_ORIGINS = [
+default_origins = 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5180,http://127.0.0.1:5180,https://expensespre-1.onrender.com'
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys(
     origin.strip()
-    for origin in os.environ.get('CORS_ALLOWED_ORIGINS', default_origins).split(',')
+    for origin in ','.join([default_origins, os.environ.get('CORS_ALLOWED_ORIGINS', '')]).split(',')
     if origin.strip()
-]
+))
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 CSRF_COOKIE_HTTPONLY = True
